@@ -86,4 +86,12 @@ test('insertTjunctions: insertTjunctions produces expected polygons', (t) => {
   ]
   t.not(result4, geometry4)
   t.true(comparePolygonLists(result4, exp))
+
+  // A shared queue of disconnected components must repair every component.
+  const copyAt = (polygons, dx) => polygons.map(({ vertices }) =>
+    poly3.create(vertices.map(([x, y, z]) => [x + dx, y, z])))
+  const input = copyAt(geom3.toPolygons(geometry4), 0)
+    .concat(copyAt(geom3.toPolygons(geometry4), 5))
+  const expected = copyAt(exp, 0).concat(copyAt(exp, 5))
+  t.true(comparePolygonLists(insertTjunctions(input), expected))
 })

@@ -191,9 +191,8 @@ const insertTjunctions = (polygons) => {
 
       let donesomething = false
       while (true) {
-        const sidetags = Array.from(sidesToCheck.keys())
-        if (sidetags.length === 0) break // sidesToCheck is empty, we're done!
-        const sidetagtocheck = sidetags[0]
+        const { value: sidetagtocheck, done } = sidesToCheck.keys().next()
+        if (done) break // sidesToCheck is empty, we're done!
         let donewithside = true
         if (sidemap.has(sidetagtocheck)) {
           const sideobjs = sidemap.get(sidetagtocheck)
